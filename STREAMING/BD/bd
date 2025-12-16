@@ -1,0 +1,40 @@
+create database db_Streaming;
+use db_Streaming;
+
+create table tbl_filme(
+	id int not null primary key auto_increment,
+    titulo varchar(100) not null,
+    tempo varchar(20) not null,
+    descricao varchar(200),
+    image varchar(200),
+    constraint fk_filme_categoria
+		foreign key(id)
+        references tbl_categoria(id)
+);
+
+create table tbl_categoria(
+	id int not null primary key auto_increment,
+    nome varchar(50)
+);
+
+alter table tbl_filme
+modify column tempo int not null;
+
+insert into tbl_categoria (nome) values 
+('Ação e Aventura'),
+('Fantasia'),
+('Drama'),
+('Romance'),
+('Nacionais');
+
+insert into tbl_filme (titulo, id_categoria, tempo, descricao, image) values
+('Harry Potter: E as Relíqueas da Morte', 2, 120, 'É o sétimo e último livro da série Harry Potter, de J. K. Rowling. Foi lançado em 21 de julho de 2007...', 'https://images.moviesanywhere.com/de6092b467fc299fdf79a51dfa7f9710/12b877a3-28de-46ff-820f-dd8bf07e8edb.jpg'),
+('Vingadores Ultimato', 1, 190, 'Após 5 anos, os Vingadores tentam reverter o genocídio feito pelo Thanos', 'https://image.tmdb.org/t/p/original/7jvlqGsxeMKscskuUZgKk0Kuv99.jpg'),
+('Minha Mãe é uma Peça', 5, 95, 'Dona Hermínia enfrenta os ultimos desafios familiares ', 'https://images.justwatch.com/poster/244868796/s718/minha-mae-e-uma-peca-o-filme.jpg'),
+('Como Eu Era Antes de Você', 3, 90, 'Em estado terminal, um homem se apaixona pela sua cuidadora antes da morte', 'https://br.web.img2.acsta.net/pictures/16/02/03/19/11/303307.jpg'),
+('Vestida para Casar', 4, 90, 'Uma mulher possui 27 vestidos de dama de honra, e espera ansiosamente para usar o de noiva', 'https://media.fstatic.com/hKgne2j-Ms9bmZlEsLF7oxbS6KQ=/fit-in/290x478/smart/media/movies/covers/2017/07/IMG_8933.PNG');
+
+ALTER TABLE tbl_filme
+ADD COLUMN id_categoria INT NOT NUll
+
+select * from tbl_filme;
